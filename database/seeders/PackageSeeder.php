@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Package; // <--- C'est cette ligne qui manquait !
+
 class PackageSeeder extends Seeder
 {
     public function run()
@@ -137,4 +138,3 @@ class PackageSeeder extends Seeder
         }
     }
 }
-

@@ -3,87 +3,54 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+
 class AuthController extends Controller
 {
     public function register(Request $request) {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
-            'phone' => 'nullable|string|unique:users',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        $validated['password'] = Hash::make($validated['password']);
-        $validated['role'] = 'client';
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'role' => 'client', // Valeur par défaut
+            'status' => 'active'
+        ]);
 
-        $user = User::create($validated);
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json([
-            'user' => $user,
-            'token' => $token,
-        ], 201);
+        return response()->json(['user' => $user, 'token' => $token], 201);
     }
 
     public function login(Request $request) {
-        $validated = $request->validate([
+        $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
-        if (!Auth::attempt($validated)) {
-            return response()->json([
-                'message' => 'Identifiants invalides'
-            ], 401);
+        if (!Auth::attempt($credentials)) {
+            return response()->json(['message' => 'Identifiants invalides'], 401);
         }
 
-        $user = User::where('email', $validated['email'])->first();
+        $user = User::where('email', $credentials['email'])->first();
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        return response()->json([
-            'user' => $user,
-            'token' => $token,
-        ]);
-    }
-
-    public function me(Request $request) {
-        return response()->json($request->user());
+        return response()->json(['user' => $user, 'token' => $token]);
     }
 
     public function logout(Request $request) {
         $request->user()->currentAccessToken()->delete();
-        
-        return response()->json([
-            'message' => 'Déconnexion réussie'
-        ]);
+        return response()->json(['message' => 'Déconnexion réussie']);
     }
 
-    public function updateProfile(Request $request) {
-        $user = $request->user();
-        
-        $validated = $request->validate([
-            'name' => 'sometimes|string|max:255',
-            'phone' => 'sometimes|string|unique:users,phone,' . $user->id,
-            'bio' => 'nullable|string',
-            'location' => 'nullable|string',
-            'avatar' => 'nullable|string',
-        ]);
-
-        $user->update($validated);
-
-        return response()->json($user);
-    }
-
-    public function forgotPassword(Request $request) {
-        $validated = $request->validate([
-            'email' => 'required|email|exists:users',
-        ]);
-
-        // Logique d'envoi d'email de réinitialisation
-        // À implémenter avec Mail et Password Reset tokens
-
-        return response()->json([
-            'message' => 'Email de réinitialisation envoyé'
-        ]);
+    public function me(Request $request) {
+        return response()->json($request->user());
     }
 }

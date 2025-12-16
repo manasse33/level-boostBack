@@ -4,17 +4,17 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\User; // Important : Import du modèle User
+use Illuminate\Support\Facades\Hash; // Important : Import pour le hachage du mot de passe
 
 class UserSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
-  class UserSeeder extends Seeder
-{
-    public function run()
+    public function run(): void
     {
-        // Admin
+        // 1. Admin
         User::create([
             'name' => 'Admin Level Boost',
             'email' => 'admin@levelboost.com',
@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
             'status' => 'active',
         ]);
 
-        // Community Manager
+        // 2. Community Manager (Roméo)
         User::create([
             'name' => 'Roméo ISMONDO',
             'email' => 'romeo@levelboost.com',
@@ -34,7 +34,7 @@ class UserSeeder extends Seeder
             'status' => 'active',
         ]);
 
-        // Directeur Artistique
+        // 3. Directeur Artistique (Eliano)
         User::create([
             'name' => 'Eliano',
             'email' => 'eliano@levelboost.com',
@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
             'status' => 'active',
         ]);
 
-        // Sales
+        // 4. Sales / Commercial
         User::create([
             'name' => 'Chargé Commercial',
             'email' => 'sales@levelboost.com',
@@ -54,8 +54,9 @@ class UserSeeder extends Seeder
             'status' => 'active',
         ]);
 
-        // Clients test
-        User::factory(10)->create();
+        // 5. Création de 10 clients de test aléatoires
+        // Assurez-vous que UserFactory est bien configuré pour supporter 'role' et 'phone'
+        // Sinon, commentez cette ligne pour l'instant
+        // User::factory(10)->create(); 
     }
-}
 }

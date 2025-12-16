@@ -1,3 +1,5 @@
+<?php  // <--- CETTE LIGNE EST INDISPENSABLE
+
 return [
     
     // Tarifs des services à la carte

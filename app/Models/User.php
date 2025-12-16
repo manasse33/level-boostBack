@@ -1,31 +1,43 @@
 <?php
 
-// ============================================================================
-// MODELS - app/Models/
-// ============================================================================
-
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+// AJOUTER CES IMPORTS ICI :
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-// User.php - Utilisateurs de la plateforme
 class User extends Authenticatable
 {
+    // HasApiTokens est crucial pour Sanctum (React)
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     protected $fillable = [
-        'name', 'email', 'phone', 'password', 'role', 'status', 
-        'avatar', 'bio', 'location', 'language'
+        'name', 
+        'email', 
+        'phone', 
+        'password', 
+        'role', 
+        'status', 
+        'avatar', 
+        'bio', 
+        'location', 
+        'language'
     ];
 
-    protected $hidden = ['password', 'remember_token'];
+    protected $hidden = [
+        'password', 
+        'remember_token',
+    ];
 
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
 
+    // Relations
     public function profiles() {
         return $this->hasMany(Profile::class);
     }

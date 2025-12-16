@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Contest; // <--- C'est cette ligne qui manquait !
+
 class ContestSeeder extends Seeder
 {
     public function run()
