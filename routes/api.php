@@ -78,31 +78,32 @@ Route::middleware('auth:sanctum')->group(function () {
     
 
     // --- Admin & Staff routes ---
-    // Note : Si vous n'avez pas installé de middleware 'role', changez ceci par 'auth:sanctum' simplement pour tester
-    Route::prefix('admin')->group(function () {
-        
-        // Admin Dashboard
-        Route::get('/dashboard', [DashboardController::class, 'adminStats']);
-        
-        // Package Management
-        Route::get('/packages', [PackageController::class, 'index']); // Pour lister dans l'admin
-        Route::post('/packages', [PackageController::class, 'store']);
-        Route::put('/packages/{package}', [PackageController::class, 'update']);
-        Route::delete('/packages/{package}', [PackageController::class, 'destroy']);
-        
-        // Contest Management
-        Route::post('/contests', [ContestController::class, 'store']);
-        Route::put('/contests/{contest}', [ContestController::class, 'update']);
-        Route::delete('/contests/{contest}', [ContestController::class, 'destroy']);
-        
-        // Lead Management
-        Route::get('/leads', [LeadController::class, 'index']);
-        Route::get('/leads/stats', [LeadController::class, 'stats']);
-        Route::get('/leads/{lead}', [LeadController::class, 'show']);
-        Route::put('/leads/{lead}', [LeadController::class, 'update']);
-        Route::post('/leads/{lead}/assign', [LeadController::class, 'assign']);
-        
-        // All Orders Management (Utilise index avec filtre coté controller)
-        Route::get('/orders', [OrderController::class, 'index']); 
-    });
+Route::prefix('admin')->group(function () {
+    
+    // Admin Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'adminStats']);
+    
+    // Package Management
+    Route::get('/packages', [PackageController::class, 'index']); 
+    Route::post('/packages', [PackageController::class, 'store']);
+    Route::put('/packages/{package}', [PackageController::class, 'update']);
+    Route::delete('/packages/{package}', [PackageController::class, 'destroy']);
+    
+    // Contest Management
+    // 👇 AJOUTEZ CETTE LIGNE (C'est ce qui cause l'erreur 405)
+    Route::get('/contests', [ContestController::class, 'index']); 
+    Route::post('/contests', [ContestController::class, 'store']);
+    Route::put('/contests/{contest}', [ContestController::class, 'update']);
+    Route::delete('/contests/{contest}', [ContestController::class, 'destroy']);
+    
+    // Lead Management
+    Route::get('/leads', [LeadController::class, 'index']);
+    Route::get('/leads/stats', [LeadController::class, 'stats']);
+    Route::get('/leads/{lead}', [LeadController::class, 'show']);
+    Route::put('/leads/{lead}', [LeadController::class, 'update']);
+    Route::post('/leads/{lead}/assign', [LeadController::class, 'assign']);
+    
+    // Orders
+    Route::get('/orders', [OrderController::class, 'index']); 
+});
 });

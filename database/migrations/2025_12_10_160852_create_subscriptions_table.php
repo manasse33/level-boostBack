@@ -19,8 +19,8 @@ return new class extends Migration
     $table->enum('status', ['active', 'cancelled', 'expired', 'suspended'])->default('active');
     $table->decimal('price', 10, 2);
     $table->enum('billing_cycle', ['monthly', 'quarterly', 'yearly'])->default('monthly');
-    $table->timestamp('started_at');
-    $table->timestamp('expires_at');
+    $table->dateTime('started_at');
+    $table->dateTime('expires_at')->nullable();
     $table->timestamp('cancelled_at')->nullable();
     $table->boolean('auto_renew')->default(true);
     $table->timestamps();

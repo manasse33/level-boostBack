@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Contest;
+use App\Models\ContestParticipant;
 class ContestController extends Controller
 {
     public function index(Request $request) {

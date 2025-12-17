@@ -22,9 +22,9 @@ return new class extends Migration
     $table->json('rules');
     $table->json('prizes');
     $table->enum('status', ['draft', 'active', 'ended', 'cancelled'])->default('draft');
-    $table->timestamp('started_at');
-    $table->timestamp('ended_at');
-    $table->timestamp('winner_announced_at')->nullable();
+    $table->dateTime('started_at');
+    $table->dateTime('ended_at')->nullable();
+    $table->dateTime('winner_announced_at')->nullable();
     $table->integer('participation_count')->default(0);
     $table->boolean('voting_enabled')->default(true);
     $table->boolean('featured')->default(false);

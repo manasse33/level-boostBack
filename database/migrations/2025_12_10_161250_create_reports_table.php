@@ -15,12 +15,12 @@ return new class extends Migration
     $table->id();
     $table->foreignId('order_id')->nullable()->constrained()->onDelete('set null');
     $table->foreignId('profile_id')->constrained()->onDelete('cascade');
-    $table->timestamp('period_start');
-    $table->timestamp('period_end');
+    $table->dateTime('period_start');
+    $table->dateTime('period_end')->nullable();
     $table->json('metrics');
     $table->json('recommendations')->nullable();
     $table->enum('type', ['weekly', 'monthly', 'campaign', 'final']);
-    $table->timestamp('generated_at');
+    $table->dateTime('generated_at');
     $table->timestamps();
 });
     }
